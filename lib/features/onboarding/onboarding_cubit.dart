@@ -16,4 +16,9 @@ class OnboardingCubit extends Cubit<bool> {
     await store.setOnboardingComplete(false);
     emit(false);
   }
+
+  Future<void> logout() async {
+    await store.clearAll();
+    emit(false);
+  }
 }

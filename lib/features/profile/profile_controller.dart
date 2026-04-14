@@ -25,8 +25,17 @@ class ProfileController extends ChangeNotifier {
     final json = store.getProfileJson();
     if (json != null) {
       _profile = UserProfile.fromJson(json);
-      notifyListeners();
+    } else {
+      _profile = const UserProfile(
+        name: 'Alex',
+        age: 25,
+        gender: Gender.other,
+        weightKg: 70,
+        activityLevel: ActivityLevel.sedentary,
+        weatherFeel: WeatherFeel.mild,
+      );
     }
+    notifyListeners();
   }
 
   Future<void> save(UserProfile profile) async {

@@ -3,8 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/widgets/app_background.dart';
 import '../../core/navigation/app_transitions.dart';
+import '../../core/constants/app_colors.dart';
 import '../profile/profile_screen.dart';
+import '../profile/profile_controller.dart';
+import '../hydration/hydration_controller.dart';
 import '../reminders/reminders_screen.dart';
+import '../onboarding/onboarding_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -68,6 +73,49 @@ class SettingsScreen extends StatelessWidget {
                     applicationName: 'Water Reminder',
                     applicationVersion: '1.0.0',
                     children: [const Text('Stay hydrated and healthy!')],
+                  );
+                },
+              ),
+              SizedBox(height: 16.h),
+              _SettingsTile(
+                title: 'Logout',
+                subtitle: 'Sign out and reset your data',
+                icon: Icons.logout_rounded,
+                iconColor: AppColors.error,
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (dContext) => AlertDialog(
+                      title: Text(
+                        'Logout',
+                        style: TextStyle(
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      content: Text(
+                        'Are you sure you want to completely log out and reset all your data?',
+                        style: TextStyle(fontSize: 16.sp),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(dContext).pop(),
+                          child: const Text('Cancel'),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            context.read<OnboardingCubit>().logout();
+                            context.read<ProfileController>().load();
+                            context.read<HydrationController>().loadToday();
+                            Navigator.of(dContext).pop();
+                          },
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.error,
+                          ),
+                          child: const Text('Logout'),
+                        ),
+                      ],
+                    ),
                   );
                 },
               ),

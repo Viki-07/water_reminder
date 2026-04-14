@@ -78,4 +78,8 @@ class PrefsStore {
   Future<void> _setJson(String key, Map<String, dynamic> json) async {
     await _prefs.setString(key, jsonEncode(json));
   }
+
+  Future<void> clearAll() async {
+    await _prefs.clear();
+  }
 }
